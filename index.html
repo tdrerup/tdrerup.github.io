@@ -124,7 +124,7 @@
             font-size: 20px;
             font-weight: 600;
             color: #000;
-            margin: 25px 0 10px 0;
+            margin: 22px 0 10px 0;
         }
 
         .section p {
@@ -142,90 +142,61 @@
             color: #333;
         }
 
-        .update-item {
-            margin-bottom: 15px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #f0f0f0;
+        /* Compact dated lists (research, blog, cv) */
+        .entries {
+            --label-w: 3.2em;
+            margin: 0 0 6px 0;
+        }
+        .entries.dated { --label-w: 5.2em; }
+        .entries.ranged { --label-w: 6.6em; }
+
+        .entry {
+            display: grid;
+            grid-template-columns: var(--label-w) 1fr;
+            column-gap: 14px;
+            align-items: baseline;
+            margin-bottom: 7px;
         }
 
-        .update-item:last-child {
-            border-bottom: none;
-        }
-
-        .update-date {
+        .entry-label {
             font-size: 14px;
             color: #666;
-            margin-bottom: 5px;
-            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
-        .update-title {
-            font-size: 18px;
-            font-weight: 400;
-            color: #000;
-            margin-bottom: 8px;
-        }
-
-        .update-description {
+        .entry-body {
+            font-size: 15px;
             color: #333;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
-        .cv-section {
-            margin-bottom: 35px;
-        }
-
-        .cv-section h3 {
-            font-size: 20px;
-            font-weight: 600;
+        .entry-title {
+            font-size: 16px;
             color: #000;
-            margin-bottom: 20px;
+            line-height: 1.4;
         }
 
-        .cv-item {
-            margin-bottom: 20px;
+        .entry-meta {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+            margin-top: 1px;
         }
 
-        .cv-item-title {
+        .cv-org {
             font-size: 16px;
             font-weight: 600;
             color: #000;
-            margin-bottom: 3px;
+            margin: 14px 0 4px 0;
         }
 
-        .cv-item-details {
-            font-size: 15px;
-            color: #000;
-            margin-bottom: 5px;
+        .cv-org:first-of-type {
+            margin-top: 0;
         }
 
-        .cv-item-description {
-            font-size: 15px;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        .research-item {
-            margin-bottom: 17px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .research-item:last-child {
-            border-bottom: none;
-        }
-
-        .research-title {
-            font-size: 16px;
-            font-weight: 400;
-            color: #000;
-            margin-bottom: 8px;
-        }
-
-        .research-meta {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 12px;
+        .section h3 + .cv-org {
+            margin-top: 0;
         }
 
         .project-item {
@@ -382,96 +353,154 @@
             </section>
 
             <section id="research" class="section">
-                <h2>Selected Papers</h2>
+                <h2>Research</h2>
                 <p>I have worked as a postdoctoral researcher in economics at <a href="http://siepr.stanford.edu/" target="_blank">Stanford University</a> under the supervision of Prof. Susan Athey and as a postdoctoral researcher at the <a href="https://www.iame.uni-bonn.de/" target="_blank">Bonn Institute for Applied Microeconomics</a>.</p>
                 <p>My research focuses on applied microeconometrics, machine learning, and behavioral finance, with particular emphasis on user heterogeneity, dimension reduction in choice models, and the estimation of price elasticities. I am also interested in the role of beliefs and non-standard choice behavior in financial decision making.</p>
                 <h3>Selected Papers</h3>
-                <div class="research-item">
-                    <div class="research-title">The AI Pioneer Effect: Social Diffusion of Agentic AI and Productivity</div>
-                    <div class="research-meta">2026 • with Levi Boxell (Instacart) and Alexandr Lenk (Instacart) • <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7731040" target="_blank">SSRN</a></div>
+                <div class="entries">
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title">The AI Pioneer Effect: Social Diffusion of Agentic AI and Productivity</div>
+                        <div class="entry-meta">with Levi Boxell (Instacart) and Alexandr Lenk (Instacart) · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7731040" target="_blank">SSRN</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Designing Promises with Reference-Dependent Customers: The Case of Online Grocery Delivery Time</div>
-                    <div class="research-meta">2022 • with George Gui (Columbia) • <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4298782" target="_blank">SSRN</a></div>
+                <div class="entry">
+                    <div class="entry-label">2023</div>
+                    <div class="entry-body">
+                        <div class="entry-title">Skewness Expectations and Portfolio Choice</div>
+                        <div class="entry-meta">with Matthias Wibral (Maastricht) and Christian Zimpelmann (Bonn) · <a href="https://link.springer.com/article/10.1007/s10683-022-09780-9" target="_blank">Experimental Economics</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Skewness Expectations and Portfolio Choice</div>
-                    <div class="research-meta">2023 • with Matthias Wibral (Maastricht) and Christian Zimpelmann (Bonn) • <a href="https://link.springer.com/article/10.1007/s10683-022-09780-9" target="_blank">Experimental Economics</a></div>
+                <div class="entry">
+                    <div class="entry-label">2022</div>
+                    <div class="entry-body">
+                        <div class="entry-title">Designing Promises with Reference-Dependent Customers: The Case of Online Grocery Delivery Time</div>
+                        <div class="entry-meta">with George Gui (Columbia) · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4298782" target="_blank">SSRN</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Eliciting Subjective Expectations for Bivariate Outcomes</div>
-                    <div class="research-meta">2019 • <a href="https://doi.org/10.1016/j.jbef.2019.05.002" target="_blank">Journal of Behavioral and Experimental Finance</a></div>
+                <div class="entry">
+                    <div class="entry-label">2019</div>
+                    <div class="entry-body">
+                        <div class="entry-title">Eliciting Subjective Expectations for Bivariate Outcomes</div>
+                        <div class="entry-meta"><a href="https://doi.org/10.1016/j.jbef.2019.05.002" target="_blank">Journal of Behavioral and Experimental Finance</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">The Precision of Subjective Data and the Explanatory Power of Economic Models</div>
-                    <div class="research-meta">2017 • with Benjamin Enke (Harvard) and Hans-Martin von Gaudecker (Bonn) • <a href="https://doi.org/10.1016/j.jeconom.2017.06.017" target="_blank">Journal of Econometrics</a></div>
+                <div class="entry">
+                    <div class="entry-label">2017</div>
+                    <div class="entry-body">
+                        <div class="entry-title">The Precision of Subjective Data and the Explanatory Power of Economic Models</div>
+                        <div class="entry-meta">with Benjamin Enke (Harvard) and Hans-Martin von Gaudecker (Bonn) · <a href="https://doi.org/10.1016/j.jeconom.2017.06.017" target="_blank">Journal of Econometrics</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Diurnal Rhythms in Investor Sentiment</div>
-                    <div class="research-meta">2015 • <a href="https://doi.org/10.1016/j.jbef.2015.07.002" target="_blank">Journal of Behavioral and Experimental Finance</a></div>
+                <div class="entry">
+                    <div class="entry-label">2015</div>
+                    <div class="entry-body">
+                        <div class="entry-title">Diurnal Rhythms in Investor Sentiment</div>
+                        <div class="entry-meta"><a href="https://doi.org/10.1016/j.jbef.2015.07.002" target="_blank">Journal of Behavioral and Experimental Finance</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Recommendation Revisions and Differences in the Interpretation of Earnings</div>
-                    <div class="research-meta">2014 • <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2188359" target="_blank">SSRN</a></div>
+                <div class="entry">
+                    <div class="entry-label">2014</div>
+                    <div class="entry-body">
+                        <div class="entry-title">Recommendation Revisions and Differences in the Interpretation of Earnings</div>
+                        <div class="entry-meta"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2188359" target="_blank">SSRN</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Long-Term Effects of Hedge Fund Activism in Germany</div>
-                    <div class="research-meta">2014 • <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1718365" target="_blank">SSRN</a></div>
+                <div class="entry">
+                    <div class="entry-label">2014</div>
+                    <div class="entry-body">
+                        <div class="entry-title">Long-Term Effects of Hedge Fund Activism in Germany</div>
+                        <div class="entry-meta"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1718365" target="_blank">SSRN</a></div>
+                    </div>
                 </div>
-
+                </div>
                 <h3>Selected Patents (Granted)</h3>
-
-                <div class="research-item">
-                    <div class="research-title">Generating an Interface Displaying Items Offered by a Warehouse that Accounts for Predicted Availabilities of Items Determined from a Trained Model</div>
-                    <div class="research-meta">2026 • <a href="https://patents.google.com/patent/US12705650B2/en" target="_blank">Link</a></div>
+                <div class="entries">
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12802118B2/en" target="_blank">Using Machine-Learning Model of an Online System for Dynamic Modification of an Order Authorization Buffer</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Ranking Search Queries Using Contextual Relevance and Third-Party Factors</div>
-                    <div class="research-meta">2026 • <a href="https://patents.google.com/patent/US12657194B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12705650B2/en" target="_blank">Generating an Interface Displaying Items Offered by a Warehouse that Accounts for Predicted Availabilities of Items Determined from a Trained Model</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Determining User Eligibility for Content Item Presentation Based on Multiple Objective-based Metrics</div>
-                    <div class="research-meta">2026 • <a href="https://patents.google.com/patent/US12608725B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12657194B2/en" target="_blank">Ranking Search Queries Using Contextual Relevance and Third-Party Factors</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Generating Database Query Using Machine-Learned Large Language Models</div>
-                    <div class="research-meta">2026 • <a href="https://patents.google.com/patent/US12675473B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12608725B2/en" target="_blank">Determining User Eligibility for Content Item Presentation Based on Multiple Objective-based Metrics</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Heterogeneous Treatment Prediction Model for Generating User Embeddings</div>
-                    <div class="research-meta">2026 • <a href="https://patents.google.com/patent/US12572871B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12675473B2/en" target="_blank">Generating Database Query Using Machine-Learned Large Language Models</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Generative Model for Item Image Selection</div>
-                    <div class="research-meta">2026 • <a href="https://patents.google.com/patent/US12530819B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12572871B2/en" target="_blank">Heterogeneous Treatment Prediction Model for Generating User Embeddings</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Dynamic Service Quality Adjustments Based on Causal Estimates of Service Quality Sensitivity</div>
-                    <div class="research-meta">2026 • <a href="https://patents.google.com/patent/US12536571B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12530819B2/en" target="_blank">Generative Model for Item Image Selection</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Counterfactual Policy Evaluation of Model Performance</div>
-                    <div class="research-meta">2025 • <a href="https://patents.google.com/patent/US12307338B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2026</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12536571B2/en" target="_blank">Dynamic Service Quality Adjustments Based on Causal Estimates of Service Quality Sensitivity</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">AI Agent-Driven Interaction Model for Applications</div>
-                    <div class="research-meta">2025 • <a href="https://patents.google.com/patent/US12487857B1/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2025</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12307338B2/en" target="_blank">Counterfactual Policy Evaluation of Model Performance</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Ranking Search Results Based on Appeasement Signals and Query Specificity</div>
-                    <div class="research-meta">2025 • <a href="https://patents.google.com/patent/US12488009B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2025</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12487857B1/en" target="_blank">AI Agent-Driven Interaction Model for Applications</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Automated Policy Function Adjustment Using Reinforcement Learning Algorithm</div>
-                    <div class="research-meta">2025 • <a href="https://patents.google.com/patent/US12511677B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2025</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12488009B2/en" target="_blank">Ranking Search Results Based on Appeasement Signals and Query Specificity</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Counterfactual Evaluation of Policies for Categories of Items Using Machine Learning Prediction of Outcomes</div>
-                    <div class="research-meta">2025 • <a href="https://patents.google.com/patent/US12361361B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2025</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12511677B2/en" target="_blank">Automated Policy Function Adjustment Using Reinforcement Learning Algorithm</a></div>
+                    </div>
                 </div>
-                <div class="research-item">
-                    <div class="research-title">Trustless Physical Cryptocurrency</div>
-                    <div class="research-meta">2021 • <a href="https://patents.google.com/patent/US10896412B2/en" target="_blank">Link</a></div>
+                <div class="entry">
+                    <div class="entry-label">2025</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US12361361B2/en" target="_blank">Counterfactual Evaluation of Policies for Categories of Items Using Machine Learning Prediction of Outcomes</a></div>
+                    </div>
+                </div>
+                <div class="entry">
+                    <div class="entry-label">2021</div>
+                    <div class="entry-body">
+                        <div class="entry-title"><a href="https://patents.google.com/patent/US10896412B2/en" target="_blank">Trustless Physical Cryptocurrency</a></div>
+                    </div>
+                </div>
                 </div>
             </section>
 
@@ -499,69 +528,102 @@
                 <h2>Blog</h2>
                 <p>Once in a while, I blog about some of my team's work at the intersection of economics and machine learning.</p>
                 <h3>Recent Posts</h3>
-                <div class="update-item">
-                    <div class="update-date">September 2026</div>
-                    <div class="update-description">Moe Moazzami, Shih-Ting Lin, Greg Reda, and I have written a <a href="https://medium.com/tech-at-instacart/agentic-machine-learning-modeling-at-instacart-fb3ecd295ee7" target="_blank">blog post</a> about how we integrate AI agents into machine learning modeling workflows at Instacart.</div>
+                <div class="entries dated">
+                <div class="entry">
+                    <div class="entry-label">Sep 2026</div>
+                    <div class="entry-body">Moe Moazzami, Shih-Ting Lin, Greg Reda, and I have written a <a href="https://medium.com/tech-at-instacart/agentic-machine-learning-modeling-at-instacart-fb3ecd295ee7" target="_blank">blog post</a> about how we integrate AI agents into machine learning modeling workflows at Instacart.</div>
                 </div>
-                <div class="update-item">
-                    <div class="update-date">July 2026</div>
-                    <div class="update-description">Sergio Camelo, Caitlin Kearns, Matias Cersosimo, and I have written a <a href="https://tech.instacart.com/variance-reduction-below-the-randomization-grain-31719f87a7d2" target="_blank">blog post</a> about an approach to recovering some of the power lost in switchback experiments in marketplace settings.</div>
+                <div class="entry">
+                    <div class="entry-label">Jul 2026</div>
+                    <div class="entry-body">Sergio Camelo, Caitlin Kearns, Matias Cersosimo, and I have written a <a href="https://tech.instacart.com/variance-reduction-below-the-randomization-grain-31719f87a7d2" target="_blank">blog post</a> about an approach to recovering some of the power lost in switchback experiments in marketplace settings.</div>
                 </div>
-                <div class="update-item">
-                    <div class="update-date">May 2026</div>
-                    <div class="update-description">Levi Boxell, Alexandr Lenk, and I have written a <a href="https://tech.instacart.com/how-ai-changes-the-role-of-applied-scientists-895192d5e114" target="_blank">blog post</a> about the evolving role of applied scientists in tech companies due to the emergence of artificial intelligence.</div>
+                <div class="entry">
+                    <div class="entry-label">May 2026</div>
+                    <div class="entry-body">Levi Boxell, Alexandr Lenk, and I have written a <a href="https://tech.instacart.com/how-ai-changes-the-role-of-applied-scientists-895192d5e114" target="_blank">blog post</a> about the evolving role of applied scientists in tech companies due to the emergence of artificial intelligence.</div>
                 </div>
-                <div class="update-item">
-                    <div class="update-date">June 2024</div>
-                    <div class="update-description">Toban Wiebe, Fang Guo, Rustin Partow, and I have written a <a href="https://medium.com/tech-at-instacart/bandits-for-marketing-optimization-f5a63b9bfaa7" target="_blank">blog post</a> on some recent work we have done to optimally allocate marketing spend via adaptive experimentation.</div>
+                <div class="entry">
+                    <div class="entry-label">Jun 2024</div>
+                    <div class="entry-body">Toban Wiebe, Fang Guo, Rustin Partow, and I have written a <a href="https://medium.com/tech-at-instacart/bandits-for-marketing-optimization-f5a63b9bfaa7" target="_blank">blog post</a> on some recent work we have done to optimally allocate marketing spend via adaptive experimentation.</div>
                 </div>
-                <div class="update-item">
-                    <div class="update-date">April 2024</div>
-                    <div class="update-description">Levi Boxell, Robert Fletcher, and I have written a <a href="https://tech.instacart.com/optimizing-at-the-edge-using-regression-discontinuity-designs-to-power-decision-making-51e296615046" target="_blank">blog post</a> on using regression discontinuities to power decision-making. Check it out!</div>
+                <div class="entry">
+                    <div class="entry-label">Apr 2024</div>
+                    <div class="entry-body">Levi Boxell, Robert Fletcher, and I have written a <a href="https://tech.instacart.com/optimizing-at-the-edge-using-regression-discontinuity-designs-to-power-decision-making-51e296615046" target="_blank">blog post</a> on using regression discontinuities to power decision-making. Check it out!</div>
                 </div>
-                <div class="update-item">
-                    <div class="update-date">November 2023</div>
-                    <div class="update-description">Levi Boxell, Robert Fletcher, and I have written a <a href="https://tech.instacart.com/the-economics-team-at-instacart-94c48db951e8" target="_blank">blog post</a> to describe the kind of work that Instacart's Economics team is working on and the tools and skills we deploy.</div>
+                <div class="entry">
+                    <div class="entry-label">Nov 2023</div>
+                    <div class="entry-body">Levi Boxell, Robert Fletcher, and I have written a <a href="https://tech.instacart.com/the-economics-team-at-instacart-94c48db951e8" target="_blank">blog post</a> to describe the kind of work that Instacart's Economics team is working on and the tools and skills we deploy.</div>
+                </div>
                 </div>
             </section>
 
             <section id="cv" class="section">
                 <h2>CV</h2>
-                <div class="cv-section">
-                    <h3>Experience</h3>
-                    <div class="cv-item">
-                        <div class="cv-item-title">Instacart</div>
-                        <div class="cv-item-details">Since 2024 • Senior Director of Machine Learning Engineering</div>
-                        <div class="cv-item-details">2022-2024 • Director of Machine Learning Engineering</div>
-                        <div class="cv-item-details">2020-2022 • Senior Manager of Machine Learning Engineering</div>
-                        <div class="cv-item-details">2020-2020 • Staff Economist / Machine Learning Engineer</div>
-                    </div>
-                    <div class="cv-item">
-                        <div class="cv-item-title">WeWork</div>
-                        <div class="cv-item-details">2019-2020 • Senior Economist</div>
-                    </div>
-                    <div class="cv-item">
-                        <div class="cv-item-title">Airtime Network</div>
-                        <div class="cv-item-details">2018-2019 • Co-Founder</div>
-                    </div>
-                    <div class="cv-item">
-                        <div class="cv-item-title">Stanford University</div>
-                        <div class="cv-item-details">2016-2017 • Postdoctoral Researcher in Economics under the supervision of Prof. Susan Athey</div>
-                    </div>
-                    <div class="cv-item">
-                        <div class="cv-item-title">Bonn University</div>
-                        <div class="cv-item-details">2013-2016 • (Postdoctoral) Researcher in Economics</div>
-                    </div>
-                    <div class="cv-item">
-                        <div class="cv-item-title">Gameconomy GmbH</div>
-                        <div class="cv-item-details">2002-2006 • Founder / CEO</div>
-                    </div>
-                    <h3>Education</h3>
-                    <div class="cv-item">
-                        <div class="cv-item-title">University of Bonn</div>
-                        <div class="cv-item-details">2015 • Ph.D. in Economics</div>
-                        <div class="cv-item-details">2009 • Diploma in Economics</div>
-                    </div>
+                <h3>Experience</h3>
+                <div class="cv-org">Instacart</div>
+                <div class="entries ranged">
+                <div class="entry">
+                    <div class="entry-label">2024 –</div>
+                    <div class="entry-body">Senior Director of Machine Learning Engineering</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-label">2022–2024</div>
+                    <div class="entry-body">Director of Machine Learning Engineering</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-label">2020–2022</div>
+                    <div class="entry-body">Senior Manager of Machine Learning Engineering</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-label">2020</div>
+                    <div class="entry-body">Staff Economist / Machine Learning Engineer</div>
+                </div>
+                </div>
+                <div class="cv-org">WeWork</div>
+                <div class="entries ranged">
+                <div class="entry">
+                    <div class="entry-label">2019–2020</div>
+                    <div class="entry-body">Senior Economist</div>
+                </div>
+                </div>
+                <div class="cv-org">Airtime Network</div>
+                <div class="entries ranged">
+                <div class="entry">
+                    <div class="entry-label">2018–2019</div>
+                    <div class="entry-body">Co-Founder</div>
+                </div>
+                </div>
+                <div class="cv-org">Stanford University</div>
+                <div class="entries ranged">
+                <div class="entry">
+                    <div class="entry-label">2016–2017</div>
+                    <div class="entry-body">Postdoctoral Researcher in Economics under the supervision of Prof. Susan Athey</div>
+                </div>
+                </div>
+                <div class="cv-org">Bonn University</div>
+                <div class="entries ranged">
+                <div class="entry">
+                    <div class="entry-label">2013–2016</div>
+                    <div class="entry-body">(Postdoctoral) Researcher in Economics</div>
+                </div>
+                </div>
+                <div class="cv-org">Gameconomy GmbH</div>
+                <div class="entries ranged">
+                <div class="entry">
+                    <div class="entry-label">2002–2006</div>
+                    <div class="entry-body">Founder / CEO</div>
+                </div>
+                </div>
+                <h3>Education</h3>
+                <div class="cv-org">University of Bonn</div>
+                <div class="entries ranged">
+                <div class="entry">
+                    <div class="entry-label">2015</div>
+                    <div class="entry-body">Ph.D. in Economics</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-label">2009</div>
+                    <div class="entry-body">Diploma in Economics</div>
+                </div>
                 </div>
             </section>
         </main>
